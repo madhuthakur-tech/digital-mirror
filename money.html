@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Money Equivalent (PRO)</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ✅ Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="box">
+
+    <div class="center">
+        <h2>Money Equivalent (PRO) 💰</h2>
+    </div>
+
+    <div class="center">
+
+        <input type="number" id="hours" placeholder="Daily screen time (hrs)"><br><br>
+        <input type="number" id="rate" placeholder="₹ per hour (default 100)"><br><br>
+        <input type="number" id="interest" placeholder="Return % (default 10)"><br><br>
+
+        <button onclick="calculateMoney()">Analyze</button>
+
+        <h3 id="result"></h3>
+
+        <!-- 📊 BAR GRAPH -->
+        <canvas id="moneyChart" style="margin-top:20px;"></canvas>
+
+        <!-- 🥧 PIE GRAPH -->
+        <canvas id="moneyPie" style="margin-top:20px;"></canvas>
+
+        <br>
+        <button onclick="goBack()">Back</button>
+
+    </div>
+
+</div>
+
+<script>
+
+let moneyChart;
+let moneyPie;
+
+function calculateMoney() {
+    let h = parseFloat(document.getElementById("hours").value) || 0;
+    let rate = parseFloat(document.getElementById("rate").value) || 100;
+    let interest = parseFloat(document.getElementById("interest").value) || 10;
+
+    let daily = h * rate;
+    let monthly = daily * 30;
+    let yearly = daily * 365;
+    let tenYear = yearly * 10;
+
+    let futureValue = tenYear * Math.pow(1 + interest/100, 10);
+
+    let resultText =
+        "💸 Daily Loss: ₹" + daily.toLocaleString() + "\n\n" +
+        "📆 Monthly Loss: ₹" + monthly.toLocaleString() + "\n\n" +
+        "📅 Yearly Loss: ₹" + yearly.toLocaleString() + "\n\n" +
+        "📊 10 Year Loss: ₹" + tenYear.toLocaleString() + "\n\n" +
+        "📈 If Invested (" + interest + "%): ₹" + Math.round(futureValue).toLocaleString();
+
+    if (yearly > 100000) {
+        resultText += "\n\n⚠️ Huge financial loss!";
+    }
+
+    resultText += "\n\n💡 Reduce 1 hr/day → Save ₹" + (365 * rate).toLocaleString() + "/year 🚀";
+
+    document.getElementById("result").innerText = resultText;
+
+    // 📊 BAR GRAPH
+    if (moneyChart) moneyChart.destroy();
+
+    let ctx = document.getElementById("moneyChart").getContext("2d");
+
+    moneyChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: ["Daily", "Monthly", "Yearly", "10 Years"],
+            datasets: [{
+                label: "Money Loss (₹)",
+                data: [daily, monthly, yearly, tenYear]
+            }]
+        }
+    });
+
+    // 🥧 PIE GRAPH
+    if (moneyPie) moneyPie.destroy();
+
+    let ctx2 = document.getElementById("moneyPie").getContext("2d");
+
+    moneyPie = new Chart(ctx2, {
+        type: "pie",
+        data: {
+            labels: ["Money Lost", "Potential Future Value"],
+            datasets: [{
+                data: [tenYear, futureValue]
+            }]
+        }
+    });
+}
+
+function goBack() {
+    window.location.href = "dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

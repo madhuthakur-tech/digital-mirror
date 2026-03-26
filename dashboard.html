@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🚀 Productivity Dashboard</h1>
+
+    <div class="card" onclick="go('screen-time.html')">
+        <div class="emoji">📱</div>
+        <div>
+            <div class="title">Screen Time Analyzer</div>
+            <div class="desc">Track your daily usage</div>
+        </div>
+    </div>
+
+    <div class="card" onclick="go('life-lost.html')">
+        <div class="emoji">💀</div>
+        <div>
+            <div class="title">Life Lost Counter</div>
+            <div class="desc">Calculate wasted life time</div>
+        </div>
+    </div>
+
+    <div class="card" onclick="go('future.html')">
+        <div class="emoji">🔮</div>
+        <div>
+            <div class="title">Future Projection</div>
+            <div class="desc">See long-term impact</div>
+        </div>
+    </div>
+
+    <div class="card" onclick="go('money.html')">
+        <div class="emoji">💸</div>
+        <div>
+            <div class="title">Money Equivalent</div>
+            <div class="desc">Convert time into money</div>
+        </div>
+    </div>
+
+    <div class="card" onclick="go('focus.html')">
+        <div class="emoji">🎯</div>
+        <div>
+            <div class="title">Focus Mode</div>
+            <div class="desc">Deep work without distractions</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function go(page){
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>

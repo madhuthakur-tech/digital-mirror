@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Screen Time Analyzer</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        .box {
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            width: 140px;
+        }
+
+        canvas {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>📱 Screen Time Analyzer</h2>
+
+    <!-- INPUT -->
+    <div id="inputSection">
+        <input type="number" id="hoursInput" placeholder="Enter screen time (hrs)">
+        <input type="number" id="moneyInput" placeholder="₹ per hour value">
+        <input type="number" id="goalInput" placeholder="Daily goal (hrs)">
+        <br>
+        <button onclick="analyze()">Analyze</button>
+    </div>
+
+    <!-- RESULT -->
+    <div id="resultSection" style="display:none;">
+
+        <canvas id="chart"></canvas>
+
+        <h2 id="time"></h2>
+        <p id="percent"></p>
+
+        <div id="life"></div>
+        <div id="money"></div>
+        <div id="replace"></div>
+        <div id="goal"></div>
+        <div id="dopamine"></div>
+        <div id="quote"></div>
+
+        <button class="back-btn" onclick="goBack()">⬅ Back</button>
+    </div>
+
+</div>
+
+<script>
+
+let chart;
+
+function analyze() {
+
+    let hours = parseFloat(document.getElementById("hoursInput").value) || 0;
+    let moneyRate = parseFloat(document.getElementById("moneyInput").value) || 0;
+    let goal = parseFloat(document.getElementById("goalInput").value) || 0;
+
+    if(hours <= 0){
+        alert("Enter valid hours");
+        return;
+    }
+
+    document.getElementById("inputSection").style.display = "none";
+    document.getElementById("resultSection").style.display = "block";
+
+    // TIME FORMAT
+    let h = Math.floor(hours);
+    let m = Math.floor((hours - h) * 60);
+    document.getElementById("time").innerText = `${h}h ${m}m`;
+
+    // % OF DAY
+    let percent = (hours/24)*100;
+    document.getElementById("percent").innerText = percent.toFixed(1)+"% of your day";
+
+    // LIFE LOST
+    let productive = 16;
+    let lossPercent = (hours/productive)*100;
+
+    let weekly = hours*7;
+    let monthly = hours*30;
+    let yearly = hours*365;
+    let yearlyDays = (yearly/24).toFixed(1);
+
+    document.getElementById("life").innerHTML = `
+    💀 <b>${lossPercent.toFixed(1)}%</b> productive life lost<br>
+    Week: ${weekly} hrs<br>
+    Month: ${monthly} hrs<br>
+    Year: ${yearly} hrs (~${yearlyDays} days)
+    `;
+
+    // MONEY LOSS
+    let moneyLoss = hours * moneyRate;
+    document.getElementById("money").innerHTML =
+    `💸 Money lost today: ₹${moneyLoss}`;
+
+    // REPLACEMENT
+    let pages = hours*20;
+    let workouts = (hours/1).toFixed(1);
+
+    document.getElementById("replace").innerHTML = `
+    📚 Could have read ${pages} pages<br>
+    💪 ${workouts} workouts possible
+    `;
+
+    // GOAL CHECK
+    if(goal > 0){
+        if(hours > goal){
+            document.getElementById("goal").innerHTML =
+            `❌ Exceeded goal by ${(hours-goal).toFixed(1)} hrs`;
+        } else {
+            document.getElementById("goal").innerHTML =
+            `✅ Within goal`;
+        }
+    }
+
+    // DOPAMINE
+    let dopamine = "";
+    if(hours > 8) dopamine = "HIGH ⚠️";
+    else if(hours > 4) dopamine = "MEDIUM";
+    else dopamine = "LOW";
+
+    document.getElementById("dopamine").innerHTML =
+    `🧠 Dopamine Level: ${dopamine}`;
+
+    // QUOTES
+    let quotes = [
+        "You are trading your life for scrolling.",
+        "Time is slipping away.",
+        "This moment will never come back.",
+        "Others are building while you scroll."
+    ];
+
+    let random = quotes[Math.floor(Math.random()*quotes.length)];
+
+    document.getElementById("quote").innerHTML =
+    `⚠️ ${random}`;
+
+    // SAVE HISTORY
+    let history = JSON.parse(localStorage.getItem("history")) || [];
+    history.push(hours);
+    localStorage.setItem("history", JSON.stringify(history));
+
+    // CHART
+    if(chart) chart.destroy();
+
+    chart = new Chart(document.getElementById("chart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Used", "Free"],
+            datasets: [{
+                data: [hours, 24-hours]
+            }]
+        },
+        options: {
+            cutout: "70%"
+        }
+    });
+}
+
+function goBack(){
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>

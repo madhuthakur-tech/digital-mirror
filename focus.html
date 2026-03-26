@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Focus Mode</title>
+
+    <style>
+        body {
+            margin:0;
+            font-family: Arial;
+            background:black;
+            color:white;
+            text-align:center;
+        }
+
+        .screen {
+            height:100vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+        }
+
+        button {
+            padding:10px 20px;
+            margin:10px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="screen" id="startScreen">
+    <h1>🎯 Focus Mode</h1>
+    <input type="number" id="minutes" placeholder="Enter minutes">
+    <br>
+    <button onclick="startFocus()">Start Focus</button>
+</div>
+
+<div class="screen" id="focusScreen" style="display:none;">
+    <h1 id="timer"></h1>
+    <p>🚫 Stay focused. Don’t leave.</p>
+    <button onclick="exitFocus()">Exit</button>
+</div>
+
+<script>
+
+let interval;
+
+function startFocus(){
+
+    let mins = parseInt(document.getElementById("minutes").value) || 25;
+
+    let total = mins * 60;
+
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("focusScreen").style.display = "flex";
+
+    // fullscreen
+    document.documentElement.requestFullscreen();
+
+    interval = setInterval(()=>{
+        let m = Math.floor(total/60);
+        let s = total%60;
+
+        document.getElementById("timer").innerText =
+        m + ":" + (s<10?"0":"") + s;
+
+        total--;
+
+        if(total < 0){
+            clearInterval(interval);
+            alert("Focus Complete 🎉");
+            document.exitFullscreen();
+            location.reload();
+        }
+
+    },1000);
+}
+
+// exit warning
+window.onbeforeunload = function(){
+    return "You are leaving focus mode!";
+}
+
+function exitFocus(){
+    let confirmExit = confirm("Break focus?");
+    if(confirmExit){
+        clearInterval(interval);
+        document.exitFullscreen();
+        location.reload();
+    }
+}
+
+</script>
+
+</body>
+</html>

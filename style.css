@@ -1,0 +1,196 @@
+/* 🔥 RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 🌈 BACKGROUND */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f5f0eb, #e6d5c3, #d2b48c);
+    min-height: 100vh;
+}
+
+/* 📦 MAIN CONTAINER */
+.box {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* 🔝 HEADER */
+.header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.header h2 {
+    color: #5c4033;
+    font-size: 20px;
+}
+
+/* 🖼 LOGO FIX */
+.logo-img {
+    width: 90px;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+}
+
+/* 📍 CENTER */
+.center {
+    max-width: 350px;
+    margin: auto;
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* 📦 CARD */
+.card-ui {
+    background: #fffaf5;
+    padding: 12px;
+    border-radius: 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+/* 🔢 MAIN TEXT */
+#totalTime {
+    font-size: 20px;
+    color: #3e2723;
+    margin-top: 5px;
+}
+
+/* 📊 SMALL TEXT */
+p {
+    font-size: 13px;
+    color: #8b5e3c;
+    margin-top: 5px;
+}
+
+/* 🎯 INPUT */
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #d2b48c;
+    margin-top: 10px;
+    font-size: 14px;
+    background: #fffaf5;
+}
+
+/* 🚀 BUTTON (DEFAULT FULL WIDTH) */
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(45deg, #8b5e3c, #c19a6b);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* 🔥 HOVER */
+button:hover {
+    transform: scale(1.03);
+}
+
+/* 🔙 BACK BUTTON FIX (SMALL CENTER BUTTON) */
+button:last-of-type {
+    width: 150px;
+    display: block;
+    margin: 15px auto;
+    background: #c19a6b;
+}
+
+/* 📊 GRAPH SIZE */
+canvas {
+    max-height: 200px;
+    margin-top: 10px;
+}
+
+/* 📱 MENU */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 350px;
+    margin: auto;
+}
+
+/* ✨ ANIMATION */
+.card-ui, .center {
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 📱 MOBILE */
+@media (max-width: 600px) {
+    .center {
+        max-width: 90%;
+    }
+
+    .menu {
+        max-width: 90%;
+    }
+}
+
+/* ============================= */
+/* 🚀 NEW DASHBOARD CARD BUTTONS */
+/* ============================= */
+
+.container {
+    padding: 20px;
+    text-align: center;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fffaf5;
+    padding: 12px;
+    margin: 12px auto;
+    border-radius: 15px;
+    max-width: 350px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: #f3e5d8;
+}
+
+.emoji {
+    font-size: 28px;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #3e2723;
+    text-align: left;
+}
+
+.desc {
+    font-size: 13px;
+    color: #8b5e3c;
+    text-align: left;
+}

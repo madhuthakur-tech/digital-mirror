@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Screen Time</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="box">
+
+    <!-- 🔝 HEADER -->
+    <div class="header">
+        <h2>Screen Time</h2>
+    </div>
+
+    <!-- ✅ INPUT SECTION -->
+    <div class="center" id="inputSection">
+
+        <input type="number" id="hoursInput" placeholder="Enter daily screen time (hrs)">
+
+        <button onclick="startAnalysis()">Analyze</button>
+
+        <button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+    </div>
+
+    <!-- ✅ RESULT SECTION -->
+    <div id="resultSection" style="display:none; text-align:center;">
+
+        <canvas id="circleChart"></canvas>
+
+        <h2 id="totalTime"></h2>
+        <p id="percent"></p>
+        <p id="msg"></p>
+
+        <button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+    </div>
+
+</div>
+
+<script>
+
+let chart;
+
+function startAnalysis() {
+
+    let hours = parseFloat(document.getElementById("hoursInput").value) || 0;
+
+    if(hours <= 0){
+        alert("Enter valid hours");
+        return;
+    }
+
+    // save data
+    localStorage.setItem("screenTime", hours);
+
+    // switch UI
+    document.getElementById("inputSection").style.display = "none";
+    document.getElementById("resultSection").style.display = "block";
+
+    // format time
+    let h = Math.floor(hours);
+    let m = Math.floor((hours - h) * 60);
+    document.getElementById("totalTime").innerText = h + "h " + m + "m";
+
+    // percentage
+    let percent = (hours / 24) * 100;
+    document.getElementById("percent").innerText = percent.toFixed(1) + "% of your day";
+
+    // smart message
+    let msg = "";
+    if(hours > 8) msg = "⚠️ Too much usage";
+    else if(hours > 4) msg = "😐 Moderate usage";
+    else msg = "✅ Good control";
+
+    document.getElementById("msg").innerText = msg;
+
+    // graph
+    if(chart) chart.destroy();
+
+    chart = new Chart(document.getElementById("circleChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Used", "Free"],
+            datasets: [{
+                data: [hours, 24 - hours]
+            }]
+        },
+        options: {
+            cutout: "75%"
+        }
+    });
+}
+
+function goBack() {
+    window.location.href = "dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

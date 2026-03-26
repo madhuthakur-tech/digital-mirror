@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="center">
+
+    <h2>Create Account</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="signup()">Signup</button>
+
+    <p id="msg"></p>
+
+    <p>Already have an account?</p>
+    <button onclick="goLogin()">Login</button>
+
+</div>
+
+<script>
+
+function signup(){
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    fetch("https://digital-mirror-backend.onrender.com/register", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: name,
+            email: email,
+            password: password
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        document.getElementById("msg").innerText = "Signup Successful ✅";
+
+        setTimeout(()=>{
+            window.location.href = "login.html";
+        },1000);
+
+    })
+    .catch(err => {
+        document.getElementById("msg").innerText = "Signup failed ❌";
+    });
+}
+
+function goLogin(){
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

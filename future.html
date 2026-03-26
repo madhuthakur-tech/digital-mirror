@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Future Projection</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="box">
+
+    <div class="center">
+        <h2>Future Projection 📊</h2>
+    </div>
+
+    <div class="center">
+
+        <input type="number" id="hours" placeholder="Daily screen time (hrs)"><br><br>
+        <input type="number" id="goal" placeholder="Target hrs/day"><br><br>
+
+        <button onclick="calculateFuture()">Analyze</button>
+
+        <h3 id="result"></h3>
+
+        <!-- 📊 BAR -->
+        <canvas id="myChart" style="margin-top:20px;"></canvas>
+
+        <!-- 🥧 PIE -->
+        <canvas id="pieChart" style="margin-top:20px;"></canvas>
+
+        <br>
+        <button onclick="goBack()">Back</button>
+
+    </div>
+
+</div>
+
+<script>
+
+let chart;
+let pie;
+
+function calculateFuture() {
+    let h = parseFloat(document.getElementById("hours").value) || 0;
+    let goal = parseFloat(document.getElementById("goal").value) || 0;
+
+    let yearly = h * 365;
+    let fiveYear = yearly * 5;
+    let tenYear = yearly * 10;
+
+    let lifePercent = (h / 24) * 100;
+    let freePercent = 100 - lifePercent;
+
+    let resultText = 
+        "📊 10 Year Usage: " + tenYear + " hrs\n\n" +
+        "📉 Screen Usage: " + lifePercent.toFixed(1) + "% of your day";
+
+    document.getElementById("result").innerText = resultText;
+
+    // BAR
+    if (chart) chart.destroy();
+
+    let ctx = document.getElementById("myChart").getContext("2d");
+
+    chart = new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: ["1 Year", "5 Years", "10 Years"],
+            datasets: [{
+                label: "Screen Time",
+                data: [yearly, fiveYear, tenYear]
+            }]
+        }
+    });
+
+    // PIE
+    if (pie) pie.destroy();
+
+    let ctx2 = document.getElementById("pieChart").getContext("2d");
+
+    pie = new Chart(ctx2, {
+        type: "pie",
+        data: {
+            labels: ["Screen Time %", "Free Time %"],
+            datasets: [{
+                data: [lifePercent, freePercent]
+            }]
+        }
+    });
+}
+
+function goBack() {
+    window.location.href = "dashboard.html";
+}
+
+</script>
+
+</body>
+</html>
